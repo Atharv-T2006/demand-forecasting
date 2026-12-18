@@ -17,3 +17,7 @@ def forecast():
                          "week_of_year": week.isocalendar()[1]}])
     units = bundle["model"].predict(row)[0]
     return {"week": str(week.date()), "predicted_units": round(float(units))}
+
+@app.get("/")
+def home():
+    return {"message": "API is running. Open /docs to test it."}
